@@ -1,7 +1,15 @@
 {
   "name": "contextvault",
   "version": "0.0.0",
-  "description": "A local-first, evidence-preserving context control plane for AI clients.",
+  "description": "Local-first MCP server giving AI clients capability-scoped, evidence-preserving access to authorized workspace files: content-free inspection, bounded retrieval, SHA-256 integrity verification, zero network surface.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-security",
+    "local-first",
+    "capability-security",
+    "typescript"
+  ],
   "license": "Apache-2.0",
   "author": "D0shi-Eng",
   "private": true,
