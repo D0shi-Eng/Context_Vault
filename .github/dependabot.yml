@@ -10,6 +10,14 @@ updates:
       timezone: Asia/Riyadh
     open-pull-requests-limit: 5
     versioning-strategy: increase-if-necessary
+    ignore:
+      # vite, vitest and coverage move together; major upgrades are done by hand.
+      - dependency-name: vite
+        update-types: ['version-update:semver-major']
+      - dependency-name: vitest
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@vitest/*'
+        update-types: ['version-update:semver-major']
     groups:
       development-tooling:
         dependency-type: development
