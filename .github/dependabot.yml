@@ -26,3 +26,7 @@ updates:
       time: '04:00'
       timezone: Asia/Riyadh
     open-pull-requests-limit: 5
+    groups:
+      github-actions:
+        patterns:
+          - '*'
