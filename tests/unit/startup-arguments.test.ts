@@ -155,3 +155,10 @@ function expectErrorCode(action: () => unknown, expectedCode: string): void {
     expect((error as ContextVaultError).code).toBe(expectedCode);
   }
 }
+
+describe('parseStartupArguments separator handling', () => {
+  it('rejects a declaration without a root identifier separator', () => {
+    expect(() => parseStartupArguments(['--workspace-root=/abs/path'])).toThrow();
+    expect(() => parseStartupArguments(['--workspace-root==/abs/path'])).toThrow();
+  });
+});

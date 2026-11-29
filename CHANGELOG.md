@@ -6,7 +6,17 @@ The project will follow Semantic Versioning after its first release.
 
 ## [Unreleased]
 
+### Security
+
+- Upgraded `@modelcontextprotocol/sdk` to 1.32.2 and `zod` to 4.6.7, and pinned patched transitive versions (`proxy-addr`, `body-parser`, `hono`, `@hono/node-server`, `qs`, `fast-uri`, `ip-address`, `minimatch`, `source-map-js`) through pnpm overrides; `pnpm audit` now reports no known vulnerabilities (previously 33, including 1 critical and 8 high).
+- Upgraded development tooling within current majors (`vite` 7.3.8, `vitest` 4.1.12, Stryker 10.1.1, ESLint 10.16.0, typescript-eslint 8.74.0, Prettier 3.10.1).
+- Source files are opened with `O_NONBLOCK` in addition to `O_NOFOLLOW`, so a path swapped to a FIFO between validation and open cannot block the server.
+- Startup arguments without a `rootId=` separator are rejected explicitly.
+- The secret scanner now also detects GitHub fine-grained tokens, Anthropic, OpenAI, npm, Google and Stripe live keys, and DSA/encrypted/PGP private keys.
+
 ### Changed
+
+- CI also runs on pushes to `develop`; Dependabot targets `develop` and now tracks GitHub Actions.
 
 - `inspect` now announces only the selector kinds a version 1 grant can actually honor (`chunk`, `json_node`, `line_range`), derived from the same policy that gates retrieval; previously announced selector kinds that v1 cannot prepare or honor (`exact_text`, `symbol`, `json_path`, `event_id`, `time_range`, `row_range`) are no longer advertised, and the JSON Schemas were aligned accordingly.
 - `prepare` sweeps expired envelopes before enforcing the active-envelope cap, so a session holding only expired envelopes can prepare again without a purge.

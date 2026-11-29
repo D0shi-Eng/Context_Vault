@@ -101,3 +101,15 @@ describe('NodeAuthorizedFileReader bounded read handling', () => {
     expect(scenario.wasClosed()).toBe(false);
   });
 });
+
+describe('readOnlyNoFollowFlags', () => {
+  it('opens read-only without following links and without blocking on FIFOs', async () => {
+    const { constants } = await import('node:fs');
+    const { readOnlyNoFollowFlags } =
+      await import('../../src/infrastructure/workspace/node-authorized-file-reader.js');
+    const flags = readOnlyNoFollowFlags();
+    expect(flags & constants.O_NOFOLLOW).toBe(constants.O_NOFOLLOW);
+    expect(flags & constants.O_NONBLOCK).toBe(constants.O_NONBLOCK);
+    expect(flags & (constants.O_WRONLY | constants.O_RDWR)).toBe(0);
+  });
+});

@@ -1,10 +1,26 @@
-# Dependencies and build output
+# Dependencies and package-manager state
 node_modules/
+.pnpm-store/
+
+# Build, test and verification artifacts
 dist/
 build/
 coverage/
+artifacts/
+reports/
+mutation/
+.stryker-tmp/
+.verification/
 .cache/
 .turbo/
+test-results/
+fuzz-artifacts/
+corpus-generated/
+sbom-generated/
+survivor-remediation-r2/
+docs/reviews/
+.workbuddy-ai/
+/null
 
 # Local configuration and credentials
 .env
@@ -43,34 +59,7 @@ crash-reports/
 Thumbs.db
 Desktop.ini
 
-# Test and fuzz artifacts
-test-results/
-fuzz-artifacts/
-corpus-generated/
-
 # Package and release artifacts
 *.tgz
 *.zip
 *.tar.gz
-sbom-generated/
-# Dependency and package-manager state
-node_modules/
-.pnpm-store/
-.stryker-tmp/
-.verification/
-
-# Build and verification artifacts
-artifacts/
-coverage/
-dist/
-reports/
-mutation/
-survivor-remediation-r2/
-docs/reviews/
-.workbuddy-ai/
-/null
-
-# Local environment files
-.env
-.env.*
-!.env.example
