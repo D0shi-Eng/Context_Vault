@@ -22,6 +22,13 @@ When contributions open, every change must:
 
 عند فتح المساهمة، يجب أن يكون كل تغيير: عملاً أصلياً أو برخصة متوافقة وإسناد واضح، ومطابقاً لرخصة Apache 2.0، ومع اختبارات تتناسب مع الخطورة، مع الحفاظ على حدود المعمارية النظيفة، والاستخدام الإنجليزي للمعرفات والتعليقات والمخططات والأخطاء والتوثيق التقني، وتجنب `any` خارج حدود توافق معزولة وموثقة، وتجنب الأسرار وبيانات الإنتاج ومحتوى العملاء والمسارات الخاصة بالأجهزة، مع اجتياز التنسيق والفحص الساكن والفحص النوعي والاختبارات وفحوص الأمان والتراخيص، وتوثيق الأثر الأمني وتحديث سجلات القرار المعمارية المتأثرة.
 
+## Branching model — نموذج الفروع
+
+- `main` holds released, always-green code. It changes only through reviewed pull requests from `develop`.
+- `develop` is the integration branch. Feature and fix branches start from `develop` and return to it through pull requests.
+- Every pull request must pass `pnpm run check` and the supply-chain workflow.
+- `main` يحمل الشيفرة المستقرة فقط، و`develop` فرع التكامل الذي تتفرع منه وتعود إليه كل التغييرات عبر طلبات الدمج.
+
 ## Developer Certificate of Origin — شهادة منشأ المطور
 
 Contributors will be required to certify the Developer Certificate of Origin using a `Signed-off-by` trailer in each commit. The exact workflow will be enabled before external contributions open.

@@ -25,6 +25,9 @@ export function parseStartupArguments(arguments_: readonly string[]): StartupArg
 
     const declaration = argument.slice(WORKSPACE_ROOT_PREFIX.length);
     const separatorIndex = declaration.indexOf('=');
+    if (separatorIndex <= 0) {
+      throw configurationError();
+    }
 
     const rootId = declaration.slice(0, separatorIndex);
     const absolutePath = declaration.slice(separatorIndex + 1);

@@ -38,7 +38,7 @@ const purgeInputSchema = z
       request.operation === 'preview'
         ? request.target !== undefined && request.purgeIntentId === undefined
         : request.purgeIntentId !== undefined && request.target === undefined,
-    { message: 'The purge request fields do not match the requested operation.' },
+    { error: 'The purge request fields do not match the requested operation.' },
   );
 
 const purgePreviewSuccessSchema = z

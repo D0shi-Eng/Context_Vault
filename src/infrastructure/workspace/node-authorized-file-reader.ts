@@ -276,8 +276,13 @@ function assertStableMetadata(beforeRead: FileMetadata, afterRead: FileMetadata)
   }
 }
 
-function readOnlyNoFollowFlags(): number {
-  return constants.O_RDONLY | constants.O_NOFOLLOW;
+/**
+ * O_NONBLOCK prevents a path swapped to a FIFO between the lstat check and
+ * the open from blocking the process indefinitely; it has no effect on
+ * regular-file reads. Flags absent on a platform are undefined and contribute zero.
+ */
+export function readOnlyNoFollowFlags(): number {
+  return constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK;
 }
 
 function assertNotCancelled(signal: AbortSignal | undefined): void {

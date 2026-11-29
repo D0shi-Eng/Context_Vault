@@ -21,7 +21,12 @@ const signatures = [
   {
     name: 'private key material',
     pattern: new RegExp(
-      ['-----BEGIN ', '(?:RSA |EC |OPENSSH )?', 'PRIVATE KEY-----'].join(''),
+      [
+        '-----BEGIN ',
+        '(?:RSA |EC |DSA |OPENSSH |ENCRYPTED |PGP )?',
+        'PRIVATE KEY',
+        '(?: BLOCK)?-----',
+      ].join(''),
       'u',
     ),
   },
@@ -32,6 +37,33 @@ const signatures = [
   {
     name: 'AWS access key identifier',
     pattern: new RegExp(['AK', 'IA', '[0-9A-Z]{16}'].join(''), 'u'),
+  },
+  {
+    name: 'GitHub fine-grained token',
+    pattern: new RegExp(['github', '_pat_', '[A-Za-z0-9_]{60,255}'].join(''), 'u'),
+  },
+  {
+    name: 'Anthropic API key',
+    pattern: new RegExp(['sk-', 'ant-', '[A-Za-z0-9_-]{40,255}'].join(''), 'u'),
+  },
+  {
+    name: 'OpenAI API key',
+    pattern: new RegExp(
+      ['sk-', '(?:proj-|svcacct-)?', '[A-Za-z0-9_-]{20}T3Blbk', 'FJ'].join(''),
+      'u',
+    ),
+  },
+  {
+    name: 'npm access token',
+    pattern: new RegExp(['np', 'm_', '[A-Za-z0-9]{36}'].join(''), 'u'),
+  },
+  {
+    name: 'Google API key',
+    pattern: new RegExp(['AI', 'za', '[0-9A-Za-z_-]{35}'].join(''), 'u'),
+  },
+  {
+    name: 'Stripe live secret key',
+    pattern: new RegExp(['(?:sk|rk)_', 'live_', '[0-9A-Za-z]{24,99}'].join(''), 'u'),
   },
   {
     name: 'Slack token',

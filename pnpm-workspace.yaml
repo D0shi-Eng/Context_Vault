@@ -1,5 +1,13 @@
 allowBuilds:
   esbuild: true
 overrides:
-  typed-rest-client>qs: 6.16.0
+  '@hono/node-server': ^2.1.11
+  body-parser: ^2.4.0
+  fast-uri: ^3.1.9
+  hono: ^4.13.23
+  ip-address: ^10.7.7
+  'minimatch@>=7 <11.0.1': ^11.0.9
+  proxy-addr: ^2.0.8
+  qs: ^6.17.1
+  source-map-js: ^1.2.4
 strictDepBuilds: true
