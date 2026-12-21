@@ -3,11 +3,13 @@ allowBuilds:
 overrides:
   '@hono/node-server': ^2.1.11
   body-parser: ^2.4.0
+  'cross-spawn@>=7 <7.1.2': ^7.1.2
   fast-uri: ^3.1.9
   hono: ^4.13.23
   ip-address: ^10.7.7
-  'minimatch@>=7 <11.0.1': ^11.0.9
+  'minimatch@>=7 <11.0.10': ^11.0.10
   proxy-addr: ^2.0.8
   qs: ^6.17.1
+  'semver@>=7 <7.8.6': ^7.8.6
   source-map-js: ^1.2.4
 strictDepBuilds: true
