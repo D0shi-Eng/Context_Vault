@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
 import { ContextVaultError } from '../../src/domain/errors/context-vault-error.js';
@@ -161,8 +161,8 @@ describe('workspace path policy', () => {
     expectErrorCode(() => normalizeRelativePath(`safe/${candidate}file.txt`), 'CV_PATH_INVALID');
   });
 
-  it('rejects every generated traversal path', () => {
-    fc.assert(
+  it('rejects every generated traversal path', async () => {
+    await fc.assert(
       fc.property(
         fc.array(fc.stringMatching(/^[a-z][a-z0-9]{0,12}$/u), {
           minLength: 0,
