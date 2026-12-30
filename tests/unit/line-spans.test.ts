@@ -69,8 +69,8 @@ describe('collectLineSpans', () => {
     );
   });
 
-  it('partitions the source exactly for arbitrary content', () => {
-    fc.assert(
+  it('partitions the source exactly for arbitrary content', async () => {
+    await fc.assert(
       fc.property(fc.string({ minLength: 0, maxLength: 200 }), (text) => {
         const bytes = new TextEncoder().encode(text);
         const spans = collectLineSpans(bytes);

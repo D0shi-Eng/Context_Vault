@@ -1,11 +1,11 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
 import { parseNodeMajorVersion } from '../../src/domain/runtime-version.js';
 
 describe('parseNodeMajorVersion', () => {
-  it('extracts every non-negative safe integer major version', () => {
-    fc.assert(
+  it('extracts every non-negative safe integer major version', async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: 10_000 }), (major) => {
         expect(parseNodeMajorVersion(`${String(major)}.12.3`)).toBe(major);
         expect(parseNodeMajorVersion(`v${String(major)}.0.0`)).toBe(major);

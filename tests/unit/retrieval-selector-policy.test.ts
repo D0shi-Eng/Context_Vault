@@ -210,8 +210,8 @@ describe('completeUtf8PrefixLength', () => {
     expect(completeUtf8PrefixLength(new Uint8Array([0x68, 0x80, 0x80, 0x80, 0x80, 0x80]))).toBe(1);
   });
 
-  it('never truncates inside a code point for arbitrary text and limits', () => {
-    fc.assert(
+  it('never truncates inside a code point for arbitrary text and limits', async () => {
+    await fc.assert(
       fc.property(
         fc.string({ minLength: 0, maxLength: 64 }),
         fc.integer({ min: 0, max: 64 }),
